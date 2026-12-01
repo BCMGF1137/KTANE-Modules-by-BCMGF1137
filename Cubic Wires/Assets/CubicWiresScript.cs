@@ -165,6 +165,14 @@ public class CubicWiresScript : MonoBehaviour {
 
         rotationSequence.Shuffle();
         //rotationSequence = "+X+Y+Z,+X+Z+Y,-X+Y-Z,-X+Z-Y,+X-Y-Z,+X-Z-Y,-X-Y+Z,-X-Z+Y".Split(',');
+        /*
+        for (int i = 0; i < 11; i++)
+        {
+            rotationSequence[i] = "+X-Y-Z";
+        }
+        /*
+        rotationSequence = "+X-Y-Z,-X-Y+Z,+X-Y-Z,-X-Y+Z,+X-Y-Z,-X-Y+Z,+X-Y-Z,-X-Y+Z,+X-Y-Z,-X-Y+Z,+X-Y-Z".Split(',');
+        */
         Debug.LogFormat("[Cubic Wires #{0}] The rotations are: {1}.", _moduleID, rotationSequence.Join(", "));
         string[] ordinals = "first,second,third,fourth,fifth,sixth,seventh,eighth,ninth,tenth,eleventh,last".Split(',');
 
@@ -252,6 +260,90 @@ public class CubicWiresScript : MonoBehaviour {
     }
 
     // Rotate the cube
+    // Extra help by eltrick
+    private IEnumerator RotateCube()
+    {
+        yield return null;
+        int index = Rnd.Range(0, rotationSequence.Length);
+        //index = 0;
+        float duration = Rnd.Range(2f, 3.0f);
+
+        yield return new WaitForSeconds(1f);
+        
+        while (true)
+        {
+            Quaternion start = wireCube.transform.localRotation;
+            Quaternion q;
+
+            switch (rotationSequence[index])
+            {
+                case "XY":
+                    q = Quaternion.AngleAxis(-90f, new Vector3(0, 0, 1).normalized);
+                    break;
+                case "YX":
+                    q = Quaternion.AngleAxis(90f, new Vector3(0, 0, 1).normalized);
+                    break;
+                case "XZ":
+                    q = Quaternion.AngleAxis(-90f, new Vector3(0, 1, 0).normalized);
+                    break;
+                case "ZX":
+                    q = Quaternion.AngleAxis(90f, new Vector3(0, 1, 0).normalized);
+                    break;
+                case "YZ":
+                    q = Quaternion.AngleAxis(-90f, new Vector3(1, 0, 0).normalized);
+                    break;
+                case "ZY":
+                    q = Quaternion.AngleAxis(90f, new Vector3(1, 0, 0).normalized);
+                    break;
+                case "+X+Y+Z":
+                    q = Quaternion.AngleAxis(-120f, new Vector3(-1, 1, -1).normalized);
+                    break;
+                case "+X+Z+Y":
+                    q = Quaternion.AngleAxis(120f, new Vector3(-1, 1, -1).normalized);
+                    break;
+                case "-X+Y-Z":
+                    q = Quaternion.AngleAxis(120f, new Vector3(1, 1, -1).normalized);
+                    break;
+                case "-X+Z-Y":
+                    q = Quaternion.AngleAxis(-120f, new Vector3(1, 1, -1).normalized);
+                    break;
+                case "+X-Y-Z":
+                    q = Quaternion.AngleAxis(120f, new Vector3(-1, 1, 1).normalized);
+                    break;
+                case "-X-Z+Y":
+                    q = Quaternion.AngleAxis(-120f, new Vector3(-1, 1, 1).normalized);
+                    break;
+                case "+X-Z-Y":
+                    q = Quaternion.AngleAxis(120f, new Vector3(1, 1, 1).normalized);
+                    break;
+                case "-X-Y+Z":
+                    q = Quaternion.AngleAxis(-120f, new Vector3(1, 1, 1).normalized);
+                    break;
+                default:
+                    q = Quaternion.Euler(0, 0, 0);
+                    break;
+            }
+
+            Quaternion target = q * start;
+            float elapsed = 0f;
+            while (elapsed < duration)
+            {
+                elapsed += Time.deltaTime;
+                wireCube.transform.localRotation = Quaternion.Slerp(
+                    start, target, Mathf.Clamp01((1 - Mathf.Cos(Mathf.PI * (elapsed / duration))) / 2.0f)
+                );
+                yield return null;
+            }
+
+            wireCube.transform.localRotation = target;
+
+            yield return new WaitForSeconds(0.1f);
+
+            index = (index + 1) % rotationSequence.Length;
+            if (index == 0) yield return new WaitForSeconds(duration / 1.5f);
+        }
+    }
+    /*
     private IEnumerator RotateCube() {
         yield return null;
         int index = Rnd.Range(0, rotationSequence.Length);
@@ -328,8 +420,6 @@ public class CubicWiresScript : MonoBehaviour {
                     angleY = -uhh;
                     angleZ = -uhh;
                     break;
-                /*
-                    */
                 default: break;
             }
 
@@ -346,7 +436,6 @@ public class CubicWiresScript : MonoBehaviour {
                     Mathf.Lerp(y1, y2, (1 - Mathf.Cos(Mathf.PI * (elapsed / duration))) / 2.0f), 
                     Mathf.Lerp(z1, z2, (1 - Mathf.Cos(Mathf.PI * (elapsed / duration))) / 2.0f)
                 );
-                */
                 //Debug.LogFormat("[Cubic Wires #{0}] {1}", _moduleID, wireCube.transform.localRotation.x);
                 elapsed += Time.deltaTime;
                 yield return null;
@@ -358,7 +447,6 @@ public class CubicWiresScript : MonoBehaviour {
                 wireCube.transform.localEulerAngles.y,
                 wireCube.transform.localEulerAngles.z
                 );
-                */
             wireCube.transform.localEulerAngles = new Vector3(
                 Mathf.Round(wireCube.transform.localEulerAngles.x / 90) * 90, 
                 Mathf.Round(wireCube.transform.localEulerAngles.y / 90) * 90, 
@@ -370,6 +458,7 @@ public class CubicWiresScript : MonoBehaviour {
             if (index == 0) yield return new WaitForSeconds(duration / 1.5f);
         }
     }
+    */
 
     // Cutting a wire
 	private void CutWire(string name)
@@ -642,7 +731,7 @@ public class CubicWiresScript : MonoBehaviour {
             "0 left",
             "Breathe.",
             "Done! :)",
-            "+20 points",
+            "+19 points",
             "Not so easy.",
             "Solved!",
             "Disarmed!",
@@ -669,8 +758,8 @@ public class CubicWiresScript : MonoBehaviour {
 
     // Twitch Plays handling
 #pragma warning disable 414
-    private readonly string TwitchHelpMessage = @"!{0} cut Blue Cyan Magenta Green [Cut the Blue, Cyan, Magenta, and Green wires in that order. No limit to how many wires can be cut. Chain with spaces.]"
-    + @"!{0} highlight Red [Flash the Red wire in white and black for 2 seconds. You only get one wire.]";
+    private readonly string TwitchHelpMessage = "!{0} cut Blue Cyan Magenta Green [Cut the Blue, Cyan, Magenta, and Green wires in that order. No limit to how many wires can be cut. Chain with spaces.]\n"
+    + "!{0} highlight Red [Flash the Red wire in white and black for 2 seconds. You only get one wire.]";
 #pragma warning restore 414
 
     public IEnumerator ProcessTwitchCommand(string command)
@@ -697,7 +786,9 @@ public class CubicWiresScript : MonoBehaviour {
                 {
                     if (!colorNames.Select(x => x.ToLowerInvariant()).Contains(p))
                     {
-                        yield return "sendtochaterror The string \"" + p + "\" is not a color!";
+                        string s = "sendtochaterror The string \"" + p + "\" is not a color!";
+                        if (p == "gray" || p == "grey") s += " Did you mean to cut the Azure wire instead?";
+                        yield return s;
                         yield break;
                     }
                 }
@@ -723,10 +814,11 @@ public class CubicWiresScript : MonoBehaviour {
 
                     Transform selectable = wireCube.transform.GetChild(index + 1).GetChild(17);
                     selectable.GetComponent<KMSelectable>().OnInteract();
+                    displayText = isWireCut.Count(x => !x) + " left";
                     if (TPStruck) yield break;
                     if (answerList.Count == 0) yield return "solve";
 
-                    yield return new WaitForSeconds(0.5454545f);
+                    yield return new WaitForSeconds(0.27272727272f);
                 }
             }
         }
@@ -742,7 +834,9 @@ public class CubicWiresScript : MonoBehaviour {
             }
             else if (!colorNames.Select(x => x.ToLowerInvariant()).Contains(parameters[1]))
             {
-                yield return "sendtochaterror The string \"" + parameters[1] + "\" is not a color!";
+                string s = "sendtochaterror The string \"" + parameters[1] + "\" is not a color!";
+                if (parameters[1] == "gray" || parameters[1] == "grey") s += " Did you mean to highlight the Azure wire instead?";
+                yield return s;
             }
             else
             {

@@ -1,0 +1,10 @@
+{
+  "name": "LetterLogic-Editor",
+  "references": [
+    "LetterLogic"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": []
+}

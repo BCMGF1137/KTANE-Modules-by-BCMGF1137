@@ -1,0 +1,415 @@
+fileFormatVersion: 2
+guid: 7bbb7a6a4bbbc684ba3d2eebde4480f4
+ModelImporter:
+  serializedVersion: 22
+  fileIDToRecycleName:
+    100000: Camera
+    100002: Component_PuzzleBackground
+    100004: False Button
+    100006: False Highlight
+    100008: //RootNode
+    100010: Light
+    100012: Plane
+    100014: Plane.001a.004
+    100016: Plane.001a.005
+    100018: Plane.001a.006
+    100020: Plane.001a.007
+    100022: Plane.002a.004
+    100024: Plane.002a.005
+    100026: Plane.002a.006
+    100028: Plane.002a.007
+    100030: Plane.003a.004
+    100032: Plane.003a.005
+    100034: Plane.003a.006
+    100036: Plane.003a.007
+    100038: Plane.004a.004
+    100040: Plane.004a.005
+    100042: Plane.004a.006
+    100044: Plane.004a.007
+    100046: Plane.005a.004
+    100048: Plane.005a.005
+    100050: Plane.005a.006
+    100052: Plane.005a.007
+    100054: Plane.006a.004
+    100056: Plane.006a.005
+    100058: Plane.006a.006
+    100060: Plane.006a.007
+    100062: Plane.007a.004
+    100064: Plane.007a.005
+    100066: Plane.007a.006
+    100068: Plane.007a.007
+    100070: Plane.008a.004
+    100072: Plane.008a.005
+    100074: Plane.008a.006
+    100076: Plane.008a.007
+    100078: Plane.009a.004
+    100080: Plane.009a.005
+    100082: Plane.009a.006
+    100084: Plane.009a.007
+    100086: Plane.010a.004
+    100088: Plane.010a.005
+    100090: Plane.010a.006
+    100092: Plane.010a.007
+    100094: Plane.011a.004
+    100096: Plane.011a.005
+    100098: Plane.011a.006
+    100100: Plane.011a.007
+    100102: Plane.012a.004
+    100104: Plane.012a.005
+    100106: Plane.012a.006
+    100108: Plane.012a.007
+    100110: Plane.013a.004
+    100112: Plane.013a.005
+    100114: Plane.013a.006
+    100116: Plane.013a.007
+    100118: Plane.014a.004
+    100120: Plane.014a.005
+    100122: Plane.014a.006
+    100124: Plane.014a.007
+    100126: Timer Border.001
+    100128: Timer Display.001
+    100130: True Button
+    100132: True Highlight
+    400000: Camera
+    400002: Component_PuzzleBackground
+    400004: False Button
+    400006: False Highlight
+    400008: //RootNode
+    400010: Light
+    400012: Plane
+    400014: Plane.001a.004
+    400016: Plane.001a.005
+    400018: Plane.001a.006
+    400020: Plane.001a.007
+    400022: Plane.002a.004
+    400024: Plane.002a.005
+    400026: Plane.002a.006
+    400028: Plane.002a.007
+    400030: Plane.003a.004
+    400032: Plane.003a.005
+    400034: Plane.003a.006
+    400036: Plane.003a.007
+    400038: Plane.004a.004
+    400040: Plane.004a.005
+    400042: Plane.004a.006
+    400044: Plane.004a.007
+    400046: Plane.005a.004
+    400048: Plane.005a.005
+    400050: Plane.005a.006
+    400052: Plane.005a.007
+    400054: Plane.006a.004
+    400056: Plane.006a.005
+    400058: Plane.006a.006
+    400060: Plane.006a.007
+    400062: Plane.007a.004
+    400064: Plane.007a.005
+    400066: Plane.007a.006
+    400068: Plane.007a.007
+    400070: Plane.008a.004
+    400072: Plane.008a.005
+    400074: Plane.008a.006
+    400076: Plane.008a.007
+    400078: Plane.009a.004
+    400080: Plane.009a.005
+    400082: Plane.009a.006
+    400084: Plane.009a.007
+    400086: Plane.010a.004
+    400088: Plane.010a.005
+    400090: Plane.010a.006
+    400092: Plane.010a.007
+    400094: Plane.011a.004
+    400096: Plane.011a.005
+    400098: Plane.011a.006
+    400100: Plane.011a.007
+    400102: Plane.012a.004
+    400104: Plane.012a.005
+    400106: Plane.012a.006
+    400108: Plane.012a.007
+    400110: Plane.013a.004
+    400112: Plane.013a.005
+    400114: Plane.013a.006
+    400116: Plane.013a.007
+    400118: Plane.014a.004
+    400120: Plane.014a.005
+    400122: Plane.014a.006
+    400124: Plane.014a.007
+    400126: Timer Border.001
+    400128: Timer Display.001
+    400130: True Button
+    400132: True Highlight
+    2000000: Camera
+    2100000: Component_PuzzleBack_mat
+    2100002: No Name
+    2300000: Component_PuzzleBackground
+    2300002: False Button
+    2300004: False Highlight
+    2300006: Plane
+    2300008: Plane.001a.004
+    2300010: Plane.001a.005
+    2300012: Plane.001a.006
+    2300014: Plane.001a.007
+    2300016: Plane.002a.004
+    2300018: Plane.002a.005
+    2300020: Plane.002a.006
+    2300022: Plane.002a.007
+    2300024: Plane.003a.004
+    2300026: Plane.003a.005
+    2300028: Plane.003a.006
+    2300030: Plane.003a.007
+    2300032: Plane.004a.004
+    2300034: Plane.004a.005
+    2300036: Plane.004a.006
+    2300038: Plane.004a.007
+    2300040: Plane.005a.004
+    2300042: Plane.005a.005
+    2300044: Plane.005a.006
+    2300046: Plane.005a.007
+    2300048: Plane.006a.004
+    2300050: Plane.006a.005
+    2300052: Plane.006a.006
+    2300054: Plane.006a.007
+    2300056: Plane.007a.004
+    2300058: Plane.007a.005
+    2300060: Plane.007a.006
+    2300062: Plane.007a.007
+    2300064: Plane.008a.004
+    2300066: Plane.008a.005
+    2300068: Plane.008a.006
+    2300070: Plane.008a.007
+    2300072: Plane.009a.004
+    2300074: Plane.009a.005
+    2300076: Plane.009a.006
+    2300078: Plane.009a.007
+    2300080: Plane.010a.004
+    2300082: Plane.010a.005
+    2300084: Plane.010a.006
+    2300086: Plane.010a.007
+    2300088: Plane.011a.004
+    2300090: Plane.011a.005
+    2300092: Plane.011a.006
+    2300094: Plane.011a.007
+    2300096: Plane.012a.004
+    2300098: Plane.012a.005
+    2300100: Plane.012a.006
+    2300102: Plane.012a.007
+    2300104: Plane.013a.004
+    2300106: Plane.013a.005
+    2300108: Plane.013a.006
+    2300110: Plane.013a.007
+    2300112: Plane.014a.004
+    2300114: Plane.014a.005
+    2300116: Plane.014a.006
+    2300118: Plane.014a.007
+    2300120: Timer Border.001
+    2300122: Timer Display.001
+    2300124: True Button
+    2300126: True Highlight
+    3300000: Component_PuzzleBackground
+    3300002: False Button
+    3300004: False Highlight
+    3300006: Plane
+    3300008: Plane.001a.004
+    3300010: Plane.001a.005
+    3300012: Plane.001a.006
+    3300014: Plane.001a.007
+    3300016: Plane.002a.004
+    3300018: Plane.002a.005
+    3300020: Plane.002a.006
+    3300022: Plane.002a.007
+    3300024: Plane.003a.004
+    3300026: Plane.003a.005
+    3300028: Plane.003a.006
+    3300030: Plane.003a.007
+    3300032: Plane.004a.004
+    3300034: Plane.004a.005
+    3300036: Plane.004a.006
+    3300038: Plane.004a.007
+    3300040: Plane.005a.004
+    3300042: Plane.005a.005
+    3300044: Plane.005a.006
+    3300046: Plane.005a.007
+    3300048: Plane.006a.004
+    3300050: Plane.006a.005
+    3300052: Plane.006a.006
+    3300054: Plane.006a.007
+    3300056: Plane.007a.004
+    3300058: Plane.007a.005
+    3300060: Plane.007a.006
+    3300062: Plane.007a.007
+    3300064: Plane.008a.004
+    3300066: Plane.008a.005
+    3300068: Plane.008a.006
+    3300070: Plane.008a.007
+    3300072: Plane.009a.004
+    3300074: Plane.009a.005
+    3300076: Plane.009a.006
+    3300078: Plane.009a.007
+    3300080: Plane.010a.004
+    3300082: Plane.010a.005
+    3300084: Plane.010a.006
+    3300086: Plane.010a.007
+    3300088: Plane.011a.004
+    3300090: Plane.011a.005
+    3300092: Plane.011a.006
+    3300094: Plane.011a.007
+    3300096: Plane.012a.004
+    3300098: Plane.012a.005
+    3300100: Plane.012a.006
+    3300102: Plane.012a.007
+    3300104: Plane.013a.004
+    3300106: Plane.013a.005
+    3300108: Plane.013a.006
+    3300110: Plane.013a.007
+    3300112: Plane.014a.004
+    3300114: Plane.014a.005
+    3300116: Plane.014a.006
+    3300118: Plane.014a.007
+    3300120: Timer Border.001
+    3300122: Timer Display.001
+    3300124: True Button
+    3300126: True Highlight
+    4300000: Component_PuzzleBackground
+    4300002: False Button
+    4300004: False Highlight
+    4300006: Plane
+    4300008: Plane.001a.004
+    4300010: Plane.001a.005
+    4300012: Plane.001a.006
+    4300014: Plane.001a.007
+    4300016: Plane.002a.004
+    4300018: Plane.002a.005
+    4300020: Plane.002a.006
+    4300022: Plane.002a.007
+    4300024: Plane.003a.004
+    4300026: Plane.003a.005
+    4300028: Plane.003a.006
+    4300030: Plane.003a.007
+    4300032: Plane.004a.004
+    4300034: Plane.004a.005
+    4300036: Plane.004a.006
+    4300038: Plane.004a.007
+    4300040: Plane.005a.004
+    4300042: Plane.005a.005
+    4300044: Plane.005a.006
+    4300046: Plane.005a.007
+    4300048: Plane.006a.004
+    4300050: Plane.006a.005
+    4300052: Plane.006a.006
+    4300054: Plane.006a.007
+    4300056: Plane.007a.004
+    4300058: Plane.007a.005
+    4300060: Plane.007a.006
+    4300062: Plane.007a.007
+    4300064: Plane.008a.004
+    4300066: Plane.008a.005
+    4300068: Plane.008a.006
+    4300070: Plane.008a.007
+    4300072: Plane.009a.004
+    4300074: Plane.009a.005
+    4300076: Plane.009a.006
+    4300078: Plane.009a.007
+    4300080: Plane.010a.004
+    4300082: Plane.010a.005
+    4300084: Plane.010a.006
+    4300086: Plane.010a.007
+    4300088: Plane.011a.004
+    4300090: Plane.011a.005
+    4300092: Plane.011a.006
+    4300094: Plane.011a.007
+    4300096: Plane.012a.004
+    4300098: Plane.012a.005
+    4300100: Plane.012a.006
+    4300102: Plane.012a.007
+    4300104: Plane.013a.004
+    4300106: Plane.013a.005
+    4300108: Plane.013a.006
+    4300110: Plane.013a.007
+    4300112: Plane.014a.004
+    4300114: Plane.014a.005
+    4300116: Plane.014a.006
+    4300118: Plane.014a.007
+    4300120: Timer Border.001
+    4300122: Timer Display.001
+    4300124: True Button
+    4300126: True Highlight
+    10800000: Light
+  externalObjects: {}
+  materials:
+    importMaterials: 1
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    motionNodeName: 
+    rigImportErrors: 
+    rigImportWarnings: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 1
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 1
+    importLights: 1
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    optimizeMeshForGPU: 1
+    keepQuads: 0
+    weldVertices: 1
+    preserveHierarchy: 0
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+  importAnimation: 1
+  copyAvatar: 0
+  humanDescription:
+    serializedVersion: 2
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    rootMotionBoneName: 
+    rootMotionBoneRotation: {x: 0, y: 0, z: 0, w: 1}
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  animationType: 0
+  humanoidOversampling: 1
+  additionalBone: 0
+  userData: 
+  assetBundleName: mod.bundle
+  assetBundleVariant: 

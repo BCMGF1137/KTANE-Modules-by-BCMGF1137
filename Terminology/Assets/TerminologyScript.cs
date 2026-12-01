@@ -62,6 +62,7 @@ public class TerminologyScript : MonoBehaviour {
     private bool moduleActivated = false; // Lights turned on?
     private bool generated = false; // Whether or not the text has finished typing
     private bool isInteractable = false; // Can we interact with the module?
+    private bool moduleSolved = false; // Can we yield return solve on TP?
 
     private string[] startupTexts = new string[] // What you see before the module generates
     {
@@ -111,6 +112,14 @@ public class TerminologyScript : MonoBehaviour {
         "\"HE ADDED MORE WORDS TO TERMINOLOGY??\" -you, after seeing the update",
         "No artificial intelligence was used in the making of this module. :)",
         "WE LOVE THE MAREEP EVOLUTION LINE!!1",
+        "This for an 8. -BCMGF1137/19#5398",
+        "Maintaining manuals is hard. This module appears to have... three of them. One of which is restricted. :P",
+        "We sold this startup text due to budget cuts.",
+        "According to no known laws of aviation, there are multiple ways for a bee to be swallowed up by antimatter.",
+        "Breaking news! Local man forgets how to do his own module!",
+        "While I *could* add Petroglyph and newer modules, that would be too much maintenance for me...",
+        "No AI was used in the development of this module. This module may not be used to train AI.",
+        "Shoutout to RufflesTeiv for being the first person to solve my module on a challenge bomb :)",
     };
 
     private string[] solveTexts = new string[] // What you see when the module solves
@@ -126,7 +135,8 @@ public class TerminologyScript : MonoBehaviour {
         "*insert groovy solve message here*",
         "Yes, I am shamelessly self-advertising... don't ask. x_x",
         "...you didn't look into the source code of my module, did you?!",
-        "Nicely done! Here's 9 points on Twitch Plays for you!",
+        "Nicely done! Here's 8 points on Twitch Plays for you!",
+        "Feel free to suggest more words to me (BCMGF1137/19#5398) for this module :D",
     };
 
     private string[] partsOfSpeech = new string[] // Parts of speech
@@ -218,7 +228,6 @@ public class TerminologyScript : MonoBehaviour {
         definitions.Add("Automaton", "1A mechanism that is relatively self-operating");
         definitions.Add("Explicitly", "4In an explicit manner; clearly and without any vagueness or ambiguity");
         definitions.Add("Surly", "3Irritably sullen and churlish in mood or manner");
-        definitions.Add("Remedy", "1Something that corrects or counteracts");
         definitions.Add("Misinterpretation", "1Failure to understand or interpret something correctly");
         definitions.Add("Composer", "1One that composes, especially a person who writes music");
         definitions.Add("Exploitation", "1An act or instance of exploiting");
@@ -355,11 +364,30 @@ public class TerminologyScript : MonoBehaviour {
         definitions.Add("Coma", "1A state of profound unconsciousness caused by disease, injury, or poison");
         definitions.Add("Blueprints", "1Photographic prints in white on a bright blue ground or blue on a white ground used especially for copying maps, mechanical drawings, and architects' plans");
         definitions.Add("Bookworm", "1A person unusually devoted to reading and study");
-        //definitions.Add("?", "??");
-        //definitions.Add("?", "??");
-        //definitions.Add("?", "??");
-        //definitions.Add("?", "??");
-        //definitions.Add("?", "??");
+        definitions.Add("Acquired", "3Gained by or as a result of effort or experience");
+        definitions.Add("Finicky", "3Extremely or excessively particular, exacting, or meticulous in taste or standards");
+        definitions.Add("Ominous", "3Being or exhibiting an omen: portentous, especially forboding or foreshadowing evil, misfortune, or calamity: inauspicious");
+        definitions.Add("Subset", "1A set each of whose elements is an element of an inclusive set");
+        definitions.Add("Ingested", "2Taken in for or as if for digestion");
+        definitions.Add("Petroleum", "1An oily flammable bituminous liquid that may vary from almost colorless to black, occurs in many places in the upper strata of the earth, is a complex mixture of hydrocarbons with small amounts of other substances..."); // The display could only hold so much.
+        definitions.Add("Concert", "1A public performance (as of music or dancing)");
+        definitions.Add("Absurd", "3Ridiculously unreasonable, unsound, or incongruous");
+        definitions.Add("Fricative", "1A consonant characterized by frictional passage of the expired breath through a narrowing at some point in the vocal tract");
+        definitions.Add("Airflow", "1A flow of air, especially the motion of air (as around parts of an airplane in flight) relative to the surface of a body immersed in it");
+        definitions.Add("Velum", "1A membrane or membranous part resembling a veil or curtain, such as a soft palate");
+        definitions.Add("Perpendicular", "3Being at right angles to a given line or plane");
+        definitions.Add("Dodecahedron", "1A solid having 12 plane faces");
+        definitions.Add("Quantifier", "1One that quantifies, such as a prefixed operator that binds the variables in a logical formula by specifying their quantity");
+        definitions.Add("Nudge", "2To touch or push gently, especially to seek the attention of by a push of the elbow");
+        definitions.Add("Arbitrarily", "4In an arbitrary manner; at will");
+        definitions.Add("Tortilla", "1A thin round of unleavened cornmeal or wheat flour bread usually eaten hot with a topping or filling (as of ground meat or cheese)");
+        definitions.Add("Tortillas", "1A thin round of unleavened cornmeal or wheat flour bread usually eaten hot with a topping or filling (as of ground meat or cheese) (plural)");
+        definitions.Add("Gall", "1Brazen boldness often with brash self-confidence; nerve, effrontery");
+        definitions.Add("Circumvent", "2To manage to get around especially by ingenuity or stratagem");
+        definitions.Add("Unnecessarily", "4Not by necessity; to an unnecessary degree");
+        definitions.Add("Texture", "1The visual or tactile surface characteristics and appearance of something");
+        definitions.Add("Subgroup", "1A subset of a mathematical group that is itself a group");
+        definitions.Add("Subgroups", "1A subset of a mathematical group that is itself a group (plural)");
         //definitions.Add("?", "??");
         //definitions.Add("?", "??");
         //definitions.Add("?", "??");
@@ -393,7 +421,7 @@ public class TerminologyScript : MonoBehaviour {
         modules.Add("Spectre Maze","Coincidentally");
         modules.Add("Specter Maze","Pilfering,Manor,Blueprints");
         modules.Add("Bell of Tío", "Armrest,Nitroglycerin,Ibuprofen,Salary");
-        modules.Add("Cruel Boolean Wires","Incompetence");
+        modules.Add("Cruel Boolean Wires","Incompetence,Unnecessarily");
         modules.Add("Stacked Deck","Disregard");
         modules.Add("Partitions", "Disregard");
         modules.Add("BizzFuzz", "Disregard");
@@ -411,7 +439,7 @@ public class TerminologyScript : MonoBehaviour {
         modules.Add("Cruel Stars", "Disregard,Diametrically");
         modules.Add("The Wire", "Disregard");
         modules.Add("Color Morse", "Disregard");
-        modules.Add("Heraldry", "Disregard,Tincture");
+        modules.Add("Heraldry", "Disregard,Tincture,Subgroup");
         modules.Add("Equations X", "Disregard,Numerator");
         modules.Add("Purchasing Properties", "Disregard");
         modules.Add("Match Refereeing", "Disregard,Annihilate#2,Sonar");
@@ -425,7 +453,7 @@ public class TerminologyScript : MonoBehaviour {
         modules.Add("Type Racer", "Irrelevant");
         modules.Add("Pluto", "Irrelevant");
         modules.Add("Lines of Code", "Irrelevant,Halving,Argument#2");
-        modules.Add("Modulo Maze", "Irrelevant,Remedy,Penalty");
+        modules.Add("Modulo Maze", "Irrelevant,Penalty");
         modules.Add("Spangled Stars", "Irrelevant");
         modules.Add("Multicolored Digits", "Irrelevant");
         modules.Add("Video Poker", "Irrelevant,Competitive,Explicitly,Jackpot,Penalty");
@@ -436,7 +464,7 @@ public class TerminologyScript : MonoBehaviour {
         modules.Add("X-Radar", "Midpoint");
         modules.Add("The Navy Button", "Midpoint,Stencil,Cyclic,Alignment");
         modules.Add("Doofenshmirtz Evil Inc.", "Midpoint");
-        modules.Add("Off-White Cipher", "Midpoint,Toroidal,Orphanage,Wife");
+        modules.Add("Off-White Cipher", "Midpoint,Toroidal,Orphanage,Wife,Acquired");
         modules.Add("Spongebob Patrick Squidward Sandy", "Midpoint,Traverse");
         modules.Add("OmegaForget", "Remnants,Accidentally");
         modules.Add("Hinges", "Sequentially");
@@ -459,7 +487,7 @@ public class TerminologyScript : MonoBehaviour {
         modules.Add("Duck Konundrum", "Tertiary");
         modules.Add("Iron Lung", "Proximity");
         modules.Add("Melody Memory", "Proximity");
-        modules.Add("Simon Sends", "Proximity,Rejected");
+        modules.Add("Simon Sends", "Proximity,Rejected,Acquired");
         modules.Add("Squeeze", "Halving");
         modules.Add("Crazy Talk With A K", "Toroidal");
         modules.Add("The Blue Button", "Toroidal,Cyclic");
@@ -485,7 +513,7 @@ public class TerminologyScript : MonoBehaviour {
         modules.Add("SYNC-125 [3]", "Explicitly");
         modules.Add("Hereditary Base Notation", "Explicitly");
         modules.Add("Identification Crisis", "Surly");
-        modules.Add("Mission Control", "Misinterpretation,Criteria");
+        modules.Add("Mission Control", "Misinterpretation,Criteria,Finicky,Ominous,Circumvent");
         modules.Add("Classical Sense", "Composer");
         modules.Add("The Weakest Link", "Composer,Prize");
         modules.Add("Cruel Qualities", "Composer");
@@ -527,7 +555,7 @@ public class TerminologyScript : MonoBehaviour {
         modules.Add("Bandboozled Again", "Alphanumeric,Mouthpiece");
         modules.Add("The Hyperlink", "Alphanumeric");
         modules.Add("Toon Enough", "Alphanumeric");
-        modules.Add("27,644,437", "Alphanumeric");
+        modules.Add("27,644,437", "Alphanumeric,Subset");
         modules.Add("Orange Hexabuttons", "Alphanumeric");
         modules.Add("Simon Supports", "Opinion");
         modules.Add("Yellow Arrows", "Screwdriver");
@@ -561,7 +589,7 @@ public class TerminologyScript : MonoBehaviour {
         modules.Add("Module Sprint", "Flickering");
         modules.Add("The Hexabutton", "Flickering");
         modules.Add("Cyan Button't", "Deviation");
-        modules.Add("Geometry", "Deviation");
+        modules.Add("Geometry", "Deviation,Perpendicular");
         modules.Add("Eavesdropping", "Printer");
         modules.Add("The Fuse Box", "Printer");
         modules.Add("Simon Senses", "Traverse");
@@ -576,15 +604,15 @@ public class TerminologyScript : MonoBehaviour {
         modules.Add("Sorting", "Defies");
         modules.Add("Among the Colors", "Impostor");
         modules.Add("Phosphorescence", "Impostor,Sacrifice");
-        modules.Add("Shortcuts", "Alignment");
+        modules.Add("Shortcuts", "Alignment,Viewer#1");
         modules.Add("Dimension King", "Alignment");
-        modules.Add("Albuquerque", "Anomaly");
+        modules.Add("Albuquerque", "Anomaly,Nudge");
         modules.Add("Netherite", "Debris");
         modules.Add("Logging", "Programmer");
         modules.Add("Markscript", "Programmer");
         modules.Add("Hold Ups", "Phantom");
         modules.Add("Gerrymandering", "Democracy");
-        modules.Add("Matrices", "Diagonalize,Poorly");
+        modules.Add("Matrices", "Diagonalize,Poorly,Acquired");
         modules.Add("3D Tunnels", "Hovercraft");
         modules.Add("4D Tunnels", "Hovercraft");
         modules.Add("The Matrix", "Reboot");
@@ -602,7 +630,7 @@ public class TerminologyScript : MonoBehaviour {
         modules.Add("Base On", "Reciprocal,Numerator");
         modules.Add("Huffman Coding", "Reciprocal");
         modules.Add("Inside", "Containment");
-        modules.Add("Old AI", "Containment,Continuously");
+        modules.Add("Old AI", "Containment,Continuously,Subgroup");
         modules.Add("Base Off", "Humiliate");
         modules.Add("UFO Satellites", "Continuously");
         modules.Add("Forget Me Maybe", "Continuously");
@@ -623,7 +651,7 @@ public class TerminologyScript : MonoBehaviour {
         modules.Add("The Yellow Button", "Grok");
         modules.Add("A Mistake", "Fragile,Circuitry,Accidentally,Unintentional");
         modules.Add("Echolocation", "Sonar");
-        modules.Add("Tangrams", "Circuitry,Blueprints");
+        modules.Add("Tangrams", "Circuitry,Blueprints,Perpendicular");
         modules.Add("Spelling Buzzed", "Circuitry,Vulgar");
         modules.Add("Obama Grocery Store", "Sustenance");
         modules.Add("Alcoholic Rampage", "Mercenary");
@@ -640,9 +668,9 @@ public class TerminologyScript : MonoBehaviour {
         modules.Add("Not Murder", "Manor");
         modules.Add("Gadgetron Vendor", "Firepower,Acquire");
         modules.Add("Forget Perspective", "Acquire");
-        modules.Add("Again", "Acquire,Penalty");
-        modules.Add("2048", "Acquire,Penalty");
-        modules.Add("Cartiac Arrest", "Ambulance");
+        modules.Add("Again", "Acquired,Penalty");
+        modules.Add("2048", "Acquired,Penalty");
+        modules.Add("Cartiac Arrest", "Ambulance,Concert,Absurd");
         modules.Add("Sword of Damocles", "Frail");
         modules.Add("Simon Swindles", "Obfuscating");
         modules.Add("Password Destroyer", "Unauthorized");
@@ -677,9 +705,9 @@ public class TerminologyScript : MonoBehaviour {
         modules.Add("Mazematics", "Penalty");
         modules.Add("Dreamcipher", "Penalty");
         modules.Add("Look and Say", "Penalty");
-        modules.Add("Ingredients", "Penalty");
+        modules.Add("Ingredients", "Penalty,Texture");
         modules.Add("Some Buttons", "Penalty");
-        modules.Add("Sbemail Songs", "Penalty");
+        modules.Add("Sbemail Songs", "Penalty,Absurd");
         modules.Add("Lightspeed", "Penalty");
         modules.Add("The Black Button", "Leeway");
         modules.Add("Ribbit Programming", "Leeway");
@@ -687,7 +715,7 @@ public class TerminologyScript : MonoBehaviour {
         modules.Add("Lunchtime", "Budget,Allergy");
         modules.Add("Grocery Store", "Budget");
         modules.Add("Faulty Digital Root", "Budget");
-        modules.Add("Bottom Gear", "Budget");
+        modules.Add("Bottom Gear", "Budget,Petroleum");
         modules.Add("Button Sequence", "Budget");
         modules.Add("Beans", "Unhygienic");
         modules.Add("Chilli Beans", "Unhygienic");
@@ -712,7 +740,7 @@ public class TerminologyScript : MonoBehaviour {
         modules.Add("Ultimate Cycle", "Diametrically,Blueprints");
         modules.Add("Unfair's Revenge", "Diametrically");
         modules.Add("Thirty Dollar Module", "Diametrically");
-        modules.Add("Unfair's Cruel Revenge", "Diametrically");
+        modules.Add("Unfair's Cruel Revenge", "Diametrically,Viewer#1");
         modules.Add("Answering Can Be Fun", "Taunt");
         modules.Add("City Planning", "Infrastructure");
         modules.Add("Old Fogey", "Senile");
@@ -732,9 +760,9 @@ public class TerminologyScript : MonoBehaviour {
         modules.Add("Turing Machine Nightmare", "Criteria");
         modules.Add("Festive Piano Keys", "Criteria");
         modules.Add("Exoplanets", "Criterion");
-        modules.Add("Regular Hexpressions", "Implicit,Hexahedron");
-        modules.Add("Actual 4×4×4 Sudoku", "Hexahedron");
-        modules.Add("Latin Hypercube", "Hexahedron");
+        modules.Add("Regular Hexpressions", "Implicit,Hexahedron,Quantifier");
+        modules.Add("Actual 4×4×4 Sudoku", "Hexahedron,Dodecahedron");
+        modules.Add("Latin Hypercube", "Hexahedron,Dodecahedron");
         modules.Add("Simon Says", "Lengthen");
         modules.Add("Simon Strands", "Lengthen");
         modules.Add("Simon Swivels", "Lengthen");
@@ -751,6 +779,40 @@ public class TerminologyScript : MonoBehaviour {
         modules.Add("The Bulb", "Opaque");
         modules.Add("Ethan's Dream", "Coma");
         modules.Add("Fifty Blessings", "Blueprints");
+        modules.Add("Ship Review", "Acquired");
+        modules.Add("Cursed Double-Oh", "Acquired");
+        modules.Add("UIN(+L)", "Acquired");
+        modules.Add("Boozlesnap", "Acquired");
+        modules.Add("The iPhone", "Acquired");
+        modules.Add("Rift Roulette", "Acquired");
+        modules.Add("SQL - Basic", "Subset,Arbitrarily");
+        modules.Add("SQL - Evil", "Subset,Arbitrarily");
+        modules.Add("SQL - Cruel", "Subset,Arbitrarily");
+        modules.Add("Cucumber", "Ingested");
+        modules.Add("Not Laundry", "Petroleum");
+        modules.Add("IPA", "Fricative,Airflow,Velum");
+        modules.Add("Cyan Sudoku", "Perpendicular");
+        modules.Add("Hyperneedy", "Perpendicular");
+        modules.Add("Silhouettes", "Perpendicular,Dodecahedron");
+        modules.Add("Semabols", "Perpendicular");
+        modules.Add("The Hypercube", "Perpendicular");
+        modules.Add("Cerulean Maze", "Perpendicular");
+        modules.Add("The Ultracube", "Perpendicular");
+        modules.Add("Stellar", "Dodecahedron");
+        modules.Add("Facets & Logic", "Dodecahedron");
+        modules.Add("Pinpoint", "Arbitrarily");
+        modules.Add("Chipping Triangles", "Tortilla");
+        modules.Add("Overcooked", "Tortilla");
+        modules.Add("Supermarket Scramble", "Tortillas");
+        modules.Add("Pineapple Pen", "Gall");
+        modules.Add("Faulty Sink", "Texture");
+        modules.Add("Noise Identification", "Texture");
+        modules.Add("Prison Break", "Texture");
+        modules.Add("Orange Cipher", "Subgroup,Subgroups");
+        modules.Add("6D Sliding Puzzle", "Subgroup,Subgroups");
+        modules.Add("Gray Cipher", "Subgroups");
+        //modules.Add("", "");
+        //modules.Add("", "");
         //modules.Add("", "");
         //modules.Add("", "");
         //modules.Add("", "");
@@ -774,6 +836,10 @@ public class TerminologyScript : MonoBehaviour {
          - Word Count
          - Quantum Passwords
          - Quiplash
+         - Feature Cryptography
+         - Word Search
+         - Evil Word Search
+         - Cruel Word Search
          */
 
         //Debug.LogFormat("[Terminology #{0}] The wordlist is: {1}.", _moduleID, definitions.Select(x => x.Key).Distinct().OrderBy(x => x).Join("\n"));
@@ -991,6 +1057,7 @@ public class TerminologyScript : MonoBehaviour {
             }
             else // Solve the module
             {
+                moduleSolved = true;
                 isInteractable = false;
                 stageLEDs[2].material = stageMaterials[1];
 
@@ -1157,6 +1224,8 @@ public class TerminologyScript : MonoBehaviour {
             else // Press the button in that position.
             {
                 buttons[x].OnInteract();
+                yield return new WaitForSeconds(0.05f);
+                if (moduleSolved) yield return "solve";
             }
         }
     }
