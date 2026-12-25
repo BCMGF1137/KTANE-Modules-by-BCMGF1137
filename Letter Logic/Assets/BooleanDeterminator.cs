@@ -475,7 +475,7 @@ public class BooleanDeterminator : MonoBehaviour {
     }
     public bool GetRoseBoolean(char letter, char prevLetter)
     {
-        if (prevLetter == '?' && "ABDEFGJLNOQRSVYZ".Contains(prevLetter)) return false;
+        if (prevLetter == '?' && "ABDEFGJLNOQRSVYZ".Contains(letter)) return false;
 
         int B = Bomb.GetBatteryCount();
         int BH = Bomb.GetBatteryHolderCount();

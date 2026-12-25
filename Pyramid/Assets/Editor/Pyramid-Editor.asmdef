@@ -1,0 +1,10 @@
+{
+  "name": "Pyramid-Editor",
+  "references": [
+    "Pyramid"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": []
+}

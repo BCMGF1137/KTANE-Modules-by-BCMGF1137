@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 615501dbe4f3fe94fbf4b564abb10237, type: 3}
+  m_Name: ModConfig
+  m_EditorClassIdentifier: 
+  id: Pyramid
+  title: Pyramid
+  author: BCMGF1137
+  description: "Finally! I uploaded a module in a month that isn't 2 more than a multiple
+    of 3.\n\nDetermine bases that a pyramid's height is represented by, and calculate
+    the volume of the pyramid.\n\n///\n\nMade for Secret Santa 3, for ItsDash16.\n\nHis
+    prompt was:\n\"Make a module that mixes bases (binary, hexadecimal, base 4...)
+    and geometry. Few ideas for both concepts: I find the idea of upgrading/downgrading
+    bases (e.g. 10101 in binary is 21 in decimal, but 1333 in base 6); and 3d geometry
+    as well with planification very cool. Also, try giving this module some old school
+    vibes cause i really like old modules. good luck!\"\n\n==Credits==\nDeveloper
+    ............. BCMGF1137\r\nManual ................ BCMGF1137\r\nModeling ..............
+    Timwi\r\nBackground ............ UnrulyJuli3\r\nHelper ................ UnrulyJuli3\r\nPlaytester
+    ............ VFlyer\r\nThumbnail ............. Blananas2\r\nSpecial Thanks ........
+    Frog The Toast"
+  version: 0.0.0
+  outputFolder: build
+  debugBuild: 1
+  previewImage: {fileID: 2800000, guid: 698b61d1bdb56c24ba5fe1b29a87198b, type: 3}

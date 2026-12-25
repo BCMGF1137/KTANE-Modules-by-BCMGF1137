@@ -97,6 +97,9 @@ public class LetterLogicScript : MonoBehaviour {
     private string nextDisplayColor, currentDisplayColor = "";
     private char nextDisplayLetter, currentDisplayLetter = ' ';
 
+    // Twitch Plays API
+    private IDictionary<string, object> tpAPI;
+
     // Other Private Variables
     private int startDayOfMonth = DateTime.Now.Day; // When was the bomb activated?
     private int startMinutes; // What was the bomb's starting time?
@@ -352,6 +355,13 @@ public class LetterLogicScript : MonoBehaviour {
 
     void StartModule()
     {
+        GameObject tpAPIGameObject = GameObject.Find("TwitchPlays_Info");
+        if (tpAPIGameObject != null)
+        {
+            tpAPI = tpAPIGameObject.GetComponent<IDictionary<string, object>>();
+            Debug.LogFormat("[Letter Logic #{0}] Twitch Plays is active.", _moduleID);
+        }
+
         Audio.PlaySoundAtTransform("Startup", transform);
         currentPosition = Rnd.Range(0, finalManual.Length / 5 - 10); // To prevent confusion, avoid going over the length of the manual
         string referredString = finalManual.Substring(currentPosition * 5, 5);
@@ -494,6 +504,8 @@ public class LetterLogicScript : MonoBehaviour {
         colorblindText.text = "";
         willStrikeOnInteraction = true;
         isLetterGray = true;
+        if (tpAPI != null) tpAPI["ircConnectionSendMessage"] = "The displayed letter is now gray! The next command must have exactly 10 inputs!";
+
         int index = 0;
         string randomLetters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".ToCharArray().Shuffle().Take(13).Join("");
 
@@ -1061,6 +1073,69 @@ public class LetterLogicScript : MonoBehaviour {
         {
             yield return null;
             elapsed += Time.deltaTime;
+        }
+    }
+
+    // Twitch Plays
+
+#pragma warning disable 414
+    private string TwitchHelpMessage = @"!{0} true // !{0} false [Press the true or false button. Cannot be chained until the letter is gray.]
+!{0} false false false false false false false false false false [Use exactly 10 buttons when the letter IS gray. This will solve the module.]
+!{0} read [Get the display's color and letter. Useful for colorblindness.]";
+#pragma warning restore 414
+
+    public IEnumerator ProcessTwitchCommand(string command)
+    {
+        yield return null;
+        command = command.ToLowerInvariant();
+        if (command == "read") // Read command
+        {
+            if (isLetterGray) yield return string.Format("sendtochat The module is displaying a Gray {0}!", currentDisplayLetter);
+            else yield return string.Format("sendtochat The module is displaying a{0} {1} {2}!", currentDisplayColor[0] == 'O' ? "n" : "", currentDisplayColor, currentDisplayLetter);
+        }
+        else if (!isInteractable || willStrikeOnInteraction)
+        {
+            yield return "sendtochaterror You cannot interact with the module at this time!";
+        }
+        else if (command == "true" || command == "false") // Press a true or false button once
+        {
+            if (!isLetterGray) PressButton(command == "true");
+            else yield return "sendtochaterror You need 10 inputs for the gray letter!";
+        }
+        else
+        {
+            string[] parameters = command.Split(' ');
+            if (parameters.Length == 10)
+            {
+                if (parameters.Any(x => !"true,false".Split(',').Contains(x)))
+                {
+                    yield return string.Format("sendtochaterror The string {0} doesn't exist!", parameters.First(x => !"true,false".Split(',').Contains(x)));
+                }
+                else if (!isLetterGray)
+                {
+                    yield return "sendtochaterror You cannot send a set of 10 inputs in one command yet!";
+                }
+                else if (inputArray.Count() == 9)
+                {
+                    yield return "sendtochaterror You have already made a set of 10 inputs!";
+                }
+                else
+                {
+                    bool[] tpInputs = parameters.Select(x => x == "true").ToArray();
+                    PressButton(tpInputs[0]);
+                    yield return new WaitForSeconds(0.2f);
+                    if (streak == 0) yield break; // Stop command if the module strikes. Does not run if the module *didn't* strike beccause otherwise streak would've been at least 1.
+                    yield return new WaitUntil(() => isInteractable);
+                    for (int i = 1; i < 10; i++)
+                    {
+                        PressButton(tpInputs[i]);
+                        yield return new WaitForSeconds(0.2f);
+                    }
+                    yield return "solve";
+                    yield return "strike";
+                }
+            }
+            else yield return "sendtochaterror That command doesn't exist!";
         }
     }
 

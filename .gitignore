@@ -1,8 +1,10 @@
 # Need to ignore FMCData
 /Fractionated Morse Cipher/Assets/FMCData.cs
 
-# Need to ignore entirety of 2584
+# Need to ignore entirety of some unreleased modules
 /2584/
-
-# Need to ignore entirety of Rose Arrows
 /Rose Arrows/
+/secret module/
+
+# Need to ignore modkit template
+MODKIT_TEMPLATE.zip
