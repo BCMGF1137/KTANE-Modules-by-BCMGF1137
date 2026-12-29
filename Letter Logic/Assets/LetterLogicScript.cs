@@ -159,11 +159,12 @@ public class LetterLogicScript : MonoBehaviour {
 
         bool intendedResult;
         char prevLetter = previousLetters.Length == 0 ? '?' : previousLetters.Last();
+        string previousLettersSinceLastStrike = previousLetters.Length == 0 ? "" : previousLetters.Substring(previousLetters.Length - streak);
         switch (currentDisplayColor)
         {
             case "Red": intendedResult = booleanDeterminator.GetRedBoolean(currentDisplayLetter); break;
             case "Orange": intendedResult = booleanDeterminator.GetOrangeBoolean(currentDisplayLetter, streak, prevLetter); break;
-            case "Yellow": intendedResult = booleanDeterminator.GetYellowBoolean(currentDisplayLetter, previousLetters); break;
+            case "Yellow": intendedResult = booleanDeterminator.GetYellowBoolean(currentDisplayLetter, previousLetters, previousLettersSinceLastStrike); break;
             case "Green": intendedResult = booleanDeterminator.GetGreenBoolean(currentDisplayLetter); break;
             case "Jade": intendedResult = booleanDeterminator.GetJadeBoolean(currentDisplayLetter, streak, previousLetters); break;
             case "Cyan": intendedResult = booleanDeterminator.GetCyanBoolean(currentDisplayLetter); break;
@@ -173,7 +174,7 @@ public class LetterLogicScript : MonoBehaviour {
             case "Rose": intendedResult = booleanDeterminator.GetRoseBoolean(currentDisplayLetter, prevLetter); break;
             default: throw new Exception("A non-color " + currentDisplayColor + " was attempted to be taken as input.");
         }
-        Debug.LogFormat("[Letter Logic #{0}] For {3}, you pressed {1}. The output is {2}.", _moduleID, buttonBoolean, intendedResult, currentDisplayColor + " " + currentDisplayLetter);
+        Debug.LogFormat("[Letter Logic #{0}] For {3} (press count {4}), you pressed {1}. The output is {2}.", _moduleID, buttonBoolean, intendedResult, currentDisplayColor + " " + currentDisplayLetter, streak);
 
         if (isSubmissionMode)
         {
@@ -218,13 +219,13 @@ public class LetterLogicScript : MonoBehaviour {
                 Debug.LogFormat("[Letter Logic #{0}] There is only one way to form the sequence of colored letters that accounts for non-letters.", _moduleID);
                 if (Regex.Matches(Regex.Replace(finalManual, "[ /]", "", RegexOptions.CultureInvariant), previousColoredLetters.Replace("[", "\\["), RegexOptions.CultureInvariant).Count <= 1) {
                     Debug.LogFormat("[Letter Logic #{0}] There is also only one way to form the sequence of colored letters that doesn't account for non-letters.", _moduleID);
-                    if (Regex.Matches(manualWithSpaces.Where(x => x != ' ').Join(""), previousLetters, RegexOptions.CultureInvariant).Count <= 4)
+                    if (Regex.Matches(manualWithSpaces.Where(x => x != ' ').Join(""), previousLetters, RegexOptions.CultureInvariant).Count <= 6)
                     {
-                        Debug.LogFormat("[Letter Logic #{0}] There are additionally at most four ways to form the sequence of noncolored letters that doesn't account for non-letters.", _moduleID);
-                        if (Regex.Matches(manualWithSpaces, previousColoredLetters.Where(x => "ABCDEFGHIJKLMNOPQRSTUVWXYZ ".Contains(x)).Join(""), RegexOptions.CultureInvariant).Count <= 4)
+                        Debug.LogFormat("[Letter Logic #{0}] There are additionally at most six ways to form the sequence of noncolored letters that doesn't account for non-letters.", _moduleID);
+                        if (Regex.Matches(manualWithSpaces, previousColoredLetters.Where(x => "ABCDEFGHIJKLMNOPQRSTUVWXYZ ".Contains(x)).Join(""), RegexOptions.CultureInvariant).Count <= 6)
                         {
-                            Debug.LogFormat("[Letter Logic #{0}] There are finally at most four ways of finding the exact sequence of noncolored letters that does account for non-letters.", _moduleID);
-                            if (previousLetters.Length < Rnd.Range(5, 8))
+                            Debug.LogFormat("[Letter Logic #{0}] There are finally at most six ways of finding the exact sequence of noncolored letters that does account for non-letters.", _moduleID);
+                            if (previousLetters.Length < Rnd.Range(6, 9))
                             {
                                 Debug.LogFormat("[Letter Logic #{0}] The letter would normally turn gray here, but there are not enough previous letters for that to happen. It will have to wait.", _moduleID);
                             }
@@ -317,7 +318,7 @@ public class LetterLogicScript : MonoBehaviour {
 
         colorNumArray = new List<int>();
 
-        int arraySize = rnd.Next(8500, 13500);
+        int arraySize = rnd.Next(8888, 13500);
 		for (int i = 0; i < arraySize; i++)
         {
             colorNumArray.Add((rnd.Next(0, 10) + 3 * i) % 10);
@@ -456,7 +457,7 @@ public class LetterLogicScript : MonoBehaviour {
 
     private IEnumerator FlashDisplay()
     {
-        yield return new WaitForSeconds(2f);
+        yield return new WaitForSeconds(Rnd.Range(1f, 2f));
         while (true)
         {
             for (int i = 0; i < 4; i++)
@@ -819,7 +820,7 @@ public class LetterLogicScript : MonoBehaviour {
                 }
             }
             targetTime += 15f / 428;
-            yield return new WaitUntil(() => elapsed < targetTime);
+            yield return new WaitUntil(() => elapsed >= targetTime);
         }
 
         // Part 2/4: Random characters, random color
@@ -840,7 +841,7 @@ public class LetterLogicScript : MonoBehaviour {
                 }
             }
             targetTime += 15f / 428;
-            yield return new WaitUntil(() => elapsed < targetTime);
+            yield return new WaitUntil(() => elapsed >= targetTime);
         }
 
         // Part 3/4: Gibberish, random color
@@ -861,7 +862,7 @@ public class LetterLogicScript : MonoBehaviour {
                 }
             }
             targetTime += 15f / 428;
-            yield return new WaitUntil(() => elapsed < targetTime);
+            yield return new WaitUntil(() => elapsed >= targetTime);
         }
 
         // Part 4/4: Gibberish, random color
@@ -880,7 +881,7 @@ public class LetterLogicScript : MonoBehaviour {
                 }
             }
             targetTime += 15f / 428;
-            yield return new WaitUntil(() => elapsed < targetTime);
+            yield return new WaitUntil(() => elapsed >= targetTime);
         }
 
         // Check the answer
@@ -956,7 +957,7 @@ public class LetterLogicScript : MonoBehaviour {
                 yield return new WaitForSeconds(0.125f);
             }
 
-            yield return new WaitForSeconds(3f);
+            yield return new WaitForSeconds(Rnd.Range(2f, 3f));
 
             if (elapseTime != null)
             {
@@ -971,6 +972,7 @@ public class LetterLogicScript : MonoBehaviour {
             currentDisplayLetter = ' ';
             isLetterGray = false;
             isSubmissionMode = false;
+            isSpaceNextOld = false;
             inputArray.Clear();
             submissionArray.Clear();
 
@@ -1088,6 +1090,7 @@ public class LetterLogicScript : MonoBehaviour {
     {
         yield return null;
         command = command.ToLowerInvariant();
+
         if (command == "read") // Read command
         {
             if (isLetterGray) yield return string.Format("sendtochat The module is displaying a Gray {0}!", currentDisplayLetter);

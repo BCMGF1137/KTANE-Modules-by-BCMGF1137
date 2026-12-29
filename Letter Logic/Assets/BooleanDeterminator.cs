@@ -82,7 +82,7 @@ public class BooleanDeterminator : MonoBehaviour {
             default: throw new Exception("A non-letter \"" + letter + "\" was attempted to be inputted");
         }
     }
-    public bool GetYellowBoolean(char letter, string prevLetters)
+    public bool GetYellowBoolean(char letter, string prevLetters, string prevLettersSinceStrike)
     {
         string leftLetters = "DWMHUL";
         string downLetters = "CVJOSXE";
@@ -92,30 +92,30 @@ public class BooleanDeterminator : MonoBehaviour {
         switch (letter)
         {
             case 'A': return false;
-            case 'B': return leftLetters.Contains(prevLetters.Last());
+            case 'B': return prevLetters.Length > 0 && leftLetters.Contains(prevLetters.Last());
             case 'C': return Bomb.GetSerialNumberNumbers().Last() == 3;
-            case 'D': return prevLetters.Length > 0 && prevLetters[0] == letter;
+            case 'D': return prevLettersSinceStrike.Length > 0 && prevLettersSinceStrike[0] == letter;
             case 'E': return Bomb.IsIndicatorOn("SIG");
             case 'F': return !Bomb.GetPorts().Contains("PS2");
-            case 'G': return !prevLetters.Any(x => downLetters.Contains(x));
+            case 'G': return prevLettersSinceStrike.Length > 0 && !prevLettersSinceStrike.Any(x => downLetters.Contains(x));
             case 'H': return Bomb.GetPorts().Contains("Serial");
             case 'I': return !Bomb.GetModuleIDs().Any(x => !Bomb.GetSolvableModuleIDs().Contains(x));
-            case 'J': return downLetters.Contains(prevLetters.Last());
+            case 'J': return prevLetters.Length > 0 && downLetters.Contains(prevLetters.Last());
             case 'K': return true;
             case 'L': return Bomb.GetBatteryCount() == 0;
             case 'M': return Bomb.GetBatteryHolderCount() < 3;
-            case 'N': return prevLetters.Length > 0 && prevLetters[0] == letter;
+            case 'N': return prevLettersSinceStrike.Length > 0 && prevLettersSinceStrike[0] == letter;
             case 'O': return Bomb.GetSerialNumberLetters().Contains('O');
             case 'P': return Bomb.GetSerialNumberLetters().Count() == 4;
-            case 'Q': return rightLetters.Contains(prevLetters.Last());
+            case 'Q': return prevLetters.Length > 0 && rightLetters.Contains(prevLetters.Last());
             case 'R': return Bomb.IsIndicatorOff("CLR");
             case 'S': return true;
             case 'T': return Bomb.GetBatteryCount() % 2 == 0;
             case 'U': return !Bomb.GetModuleNames().Any(x => x[0] == 'Y');
-            case 'V': return upLetters.Contains(prevLetters.Last());
+            case 'V': return prevLetters.Length > 0 && upLetters.Contains(prevLetters.Last());
             case 'W': return Bomb.GetPortPlateCount() == 0;
-            case 'X': return prevLetters.Length > 0 && prevLetters[0] == letter;
-            case 'Y': return !prevLetters.Any(x => upLetters.Contains(x));
+            case 'X': return prevLettersSinceStrike.Length > 0 && prevLettersSinceStrike[0] == letter;
+            case 'Y': return prevLettersSinceStrike.Length > 0 && !prevLettersSinceStrike.Any(x => upLetters.Contains(x));
             case 'Z': return false;
             default: throw new Exception("A non-letter \"" + letter + "\" was attempted to be inputted");
         }
@@ -135,11 +135,11 @@ public class BooleanDeterminator : MonoBehaviour {
             case 'I': return Bomb.GetSerialNumberNumbers().Last() % 2 == 1;
             case 'J': return Bomb.GetSerialNumberLetters().Any(x => "PLAYFAIR".Contains(x));
             case 'K': return Bomb.GetSerialNumberLetters().Count() < Bomb.GetPortPlateCount();
-            case 'L': return _BASE36ALPHABET.IndexOf(Bomb.GetSerialNumber()[2]) + _BASE36ALPHABET.IndexOf(Bomb.GetSerialNumber()[5]) % 2 == 0;
+            case 'L': return (_BASE36ALPHABET.IndexOf(Bomb.GetSerialNumber()[2]) + _BASE36ALPHABET.IndexOf(Bomb.GetSerialNumber()[5])) % 2 == 0;
             case 'M': return Bomb.GetPortPlates().Any(x => x.Contains("Parallel") && x.Contains("Serial"));
             case 'N': return IsPrime(Bomb.GetPortCount());
             case 'O': return Bomb.GetBatteryHolderCount() == 3;
-            case 'P': return Bomb.GetPorts().Contains("StereoRCA");
+            case 'P': return !Bomb.GetPorts().Contains("StereoRCA");
             case 'Q': return Bomb.GetPortCount(Port.DVI) > Bomb.GetBatteryCount();
             case 'R': return !Bomb.GetSerialNumberLetters().Any(x => "AEIOU".Contains(x));
             case 'S': return Bomb.GetPortPlates().Count() > 1;
@@ -384,7 +384,7 @@ public class BooleanDeterminator : MonoBehaviour {
             case 'H': return Bomb.GetBatteryCount() == 0;
             case 'I': return Bomb.GetBatteryCount(Battery.AA) == 2;
             case 'J': return IsPrime(Bomb.GetModuleIDs().Count());
-            case 'K': return Bomb.GetTime() < startBombTime;
+            case 'K': return Bomb.GetTime() < startBombTime / 2;
             case 'L': return Bomb.IsPortPresent("Parallel");
             case 'M': return Bomb.IsPortPresent("Serial");
             case 'N': return Bomb.IsDuplicatePortPresent();
